@@ -5,6 +5,8 @@
 
 **Web Vulnerability Scanner** — Detect XSS, SQL Injection, LFI, missing security headers, and SSL misconfigurations.
 
+> **Also in redx.** This tool has been ported into [redx](https://github.com/redX000/redx) — a local security toolkit with a web UI — as its **Web Vuln Scanner** module, where active probing is gated behind an explicit authorization confirmation.
+
 ## 🔥 Features
 
 - 💉 **SQL Injection** — Error-based detection with 9 payloads across MySQL, PostgreSQL, Oracle, SQLite
