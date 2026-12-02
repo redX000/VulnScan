@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """VulnScan CLI"""
-import argparse, sys, json
+import argparse
+import sys, sys, json
 from .scanner import VulnScanner
 
 BANNER = """\033[91m
@@ -18,6 +19,11 @@ BANNER = """\033[91m
 C = {'critical':'\033[91m','high':'\033[91m','medium':'\033[93m','low':'\033[94m','info':'\033[90m','R':'\033[0m','B':'\033[1m'}
 
 def main():
+    # Windows consoles using a legacy code page cannot print some symbols in the output;
+    # replace unprintable characters instead of crashing (fix 2026-12).
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     p = argparse.ArgumentParser(prog='vulnscan')
     p.add_argument('target', help='Target URL')
     p.add_argument('--xss', action='store_true', help='Test XSS only')

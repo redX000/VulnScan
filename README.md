@@ -5,7 +5,7 @@
 
 **Web Vulnerability Scanner** — Detect XSS, SQL Injection, LFI, missing security headers, and SSL misconfigurations.
 
-> **Also in redx.** This tool has been ported into [redx](https://github.com/redX000/redx) — a local security toolkit with a web UI — as its **Web Vuln Scanner** module, where active probing is gated behind an explicit authorization confirmation.
+> **Also in redx.** This tool has been ported into **redx** (private repository, in development) — a local security toolkit with a web UI — as its **Web Vuln Scanner** module, where active probing is gated behind an explicit authorization confirmation.
 
 ## 🔥 Features
 
@@ -20,26 +20,38 @@
 
 ## 🚀 Usage
 
-\`\`\`bash
-# Full scan
-vulnscan https://target.com
+```bash
+# Full scan of your own lab web app (e.g. DVWA or OWASP Juice Shop on localhost)
+vulnscan http://127.0.0.1:8080
 
 # Specific tests
-vulnscan https://target.com --xss
-vulnscan https://target.com --sqli
-vulnscan https://target.com --headers
-vulnscan https://target.com --lfi
+vulnscan http://127.0.0.1:8080 --xss
+vulnscan http://127.0.0.1:8080 --sqli
+vulnscan http://127.0.0.1:8080 --headers
+vulnscan http://127.0.0.1:8080 --lfi
 
 # With URL parameters
-vulnscan "https://target.com/search?q=test&id=1" --full
+vulnscan "http://127.0.0.1:8080/search?q=test&id=1" --full
 
 # JSON output
-vulnscan https://target.com --json -o results.json
-\`\`\`
+vulnscan http://127.0.0.1:8080 --json -o results.json
+```
 
-## ⚠️ Disclaimer
+## ⚖️ Responsible use
 
-**For authorized penetration testing only.** Only scan targets you have explicit written permission to test. Unauthorized scanning is illegal. The author is not responsible for misuse.
+This is an **independent learning project** for authorised security testing, education and defensive research.
+
+- **What it does:** it sends test requests (XSS/SQLi/LFI payloads) to a web application.
+- Use it **only** on systems, networks, domains or data that you own or have **explicit written permission** to test.
+- Unauthorised access to or interference with computer systems is a criminal offence — in the UK under the **Computer Misuse Act 1990**, and under equivalent laws elsewhere.
+- Examples in this README use local lab addresses or documentation-reserved names; replace them only with targets that are in scope for you.
+- Provided "as is", without warranty (see LICENSE). The author accepts no responsibility for misuse.
+
+## 🧪 Project status
+
+- Learning project, not a production security product; results need manual verification.
+- No automated test suite yet.
+- Independent work — not part of assessed university coursework.
 
 ## 📄 License
 
